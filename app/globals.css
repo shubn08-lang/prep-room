@@ -2,85 +2,84 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light theme: navy, teal, beige, sky blue, white */
 :root {
-  --paper: 246 241 231;
+  /* Light: beige page, white cards, navy text, teal accent, sky blue tints */
+  --paper: 249 247 242;
   --surface: 255 255 255;
-  --side: 220 238 248;
-  --line: 226 217 198;
-  --ink: 18 38 63;
-  --muted: 91 107 125;
-  --strong: 18 38 63;
+  --ink: 15 30 61;
+  --muted: 95 108 128;
+  --line: 222 231 240;
   --accent: 14 124 123;
-  --accent-dark: 10 99 98;
+  --accent-dark: 10 92 91;
+  --brand: 11 110 109;
+  --strong: 15 30 61;
+  --tint: 232 243 250;
+  --chip: 229 246 243;
+  --teal: 9 186 150;
+  --spark: 217 58 80;
+  --spark-dark: 191 47 68;
+  --danger: 180 35 24;
+  --warn: 180 83 9;
   color-scheme: light;
 }
 
-/* Dark theme: noir, midnight blue, ocean, pearl */
-:root[data-theme="dark"] {
-  --paper: 7 17 28;
-  --surface: 13 28 43;
-  --side: 4 8 13;
-  --line: 28 50 71;
-  --ink: 234 241 247;
-  --muted: 143 166 184;
-  --strong: 21 50 74;
-  --accent: 20 160 170;
-  --accent-dark: 16 138 148;
+.dark {
+  /* Dark: noir page, midnight blue cards, pearl text, ocean accent */
+  --paper: 6 10 18;
+  --surface: 13 26 45;
+  --ink: 236 241 246;
+  --muted: 142 162 186;
+  --line: 28 45 69;
+  --accent: 20 120 140;
+  --accent-dark: 15 96 115;
+  --brand: 82 199 218;
+  --strong: 23 48 79;
+  --tint: 16 37 61;
+  --chip: 14 52 66;
+  --teal: 9 186 150;
+  --spark: 217 58 80;
+  --spark-dark: 191 47 68;
+  --danger: 242 139 130;
+  --warn: 242 184 102;
   color-scheme: dark;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: rgb(var(--paper));
+  @apply bg-paper text-ink antialiased;
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-family: var(--font-display), Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+input,
+textarea,
+select {
   color: rgb(var(--ink));
-  font-family: var(--font-sans), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
 }
 
-::placeholder {
-  color: rgb(var(--muted) / 0.7);
+::selection {
+  background: rgb(var(--accent) / 0.3);
 }
 
-/* Keep red and amber messages readable on dark backgrounds */
-:root[data-theme="dark"] .text-red-700 {
-  color: #f87171;
-}
-:root[data-theme="dark"] .text-amber-700 {
-  color: #fbbf24;
-}
-
-@font-face {
-  font-family: "Laluna";
-  src: url("/fonts/laluna.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Kodakku";
-  src: url("/fonts/kodakku.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Threats Emerge";
-  src: url("/fonts/threats-emerge.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-.font-brand {
-  font-family: "Laluna", Georgia, serif;
-}
-
-.font-greeting {
-  font-family: "Kodakku", "Arial Black", sans-serif;
-}
-
-.font-sidebar {
-  font-family: "Threats Emerge", "Arial", sans-serif;
+/* People who turn off motion in their system settings get no animation. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

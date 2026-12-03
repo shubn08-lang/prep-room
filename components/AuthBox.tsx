@@ -1,11 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { supabase } from "@/lib/supabase";
 
 const inputClass =
-  "w-full rounded-md border border-line bg-surface px-3 py-2.5 text-sm " +
+  "mt-2 w-full rounded-lg border border-line bg-paper px-3 py-3 text-sm text-ink " +
   "focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
+const labelClass =
+  "block text-xs font-semibold uppercase tracking-wide text-muted";
 
 export default function AuthBox() {
   const [email, setEmail] = useState("");
@@ -14,7 +17,7 @@ export default function AuthBox() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError("");
     setLoading(true);
@@ -27,49 +30,65 @@ export default function AuthBox() {
   }
 
   return (
-    <div className="mx-auto max-w-sm">
-      <h1 className="text-2xl font-semibold">
-        {isSignUp ? "Create your account" : "Sign in"}
-      </h1>
-      <p className="mt-1 text-sm text-muted">
-        Your practice sessions are saved to your account so you can track
-        progress.
-      </p>
+    <div className="mx-auto max-w-md animate-scale-in">
+      <div className="rounded-3xl border border-line bg-surface p-8 shadow-xl shadow-black/5">
+        <h1 className="font-display text-3xl font-bold">
+          {isSignUp ? "Begin your journey" : "Welcome back"}
+        </h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          Your practice sessions are saved to your account so you can track
+          progress.
+        </p>
 
-      <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-        <input
-          type="email"
-          required
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className={inputClass}
-        />
-        <input
-          type="password"
-          required
-          minLength={6}
-          placeholder="Password (at least 6 characters)"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          className={inputClass}
-        />
-        {error && <p className="text-sm text-red-700">{error}</p>}
+        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+          <div>
+            <label className={labelClass} htmlFor="email">
+              Email address
+            </label>
+            <input
+              id="email"
+              type="email"
+              required
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          <div>
+            <label className={labelClass} htmlFor="password">
+              Password
+            </label>
+            <input
+              id="password"
+              type="password"
+              required
+              minLength={6}
+              placeholder="At least 6 characters"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className={inputClass}
+            />
+          </div>
+          {error && <p className="text-sm text-danger">{error}</p>}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full rounded-full bg-spark py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition hover:bg-sparkDark disabled:opacity-50"
+          >
+            {loading ? "Please wait..." : isSignUp ? "Create account" : "Sign in"}
+          </button>
+        </form>
+
         <button
-          type="submit"
-          disabled={loading}
-          className="w-full rounded-md bg-accent py-2.5 text-sm font-medium text-white hover:bg-accentDark disabled:opacity-50"
+          onClick={() => setIsSignUp(!isSignUp)}
+          className="mt-5 text-sm text-muted hover:text-ink"
         >
-          {loading ? "Please wait..." : isSignUp ? "Sign up" : "Sign in"}
+          {isSignUp
+            ? "Already have an account? Sign in"
+            : "New here? Create an account"}
         </button>
-      </form>
-
-      <button
-        onClick={() => setIsSignUp(!isSignUp)}
-        className="mt-4 text-sm text-muted hover:text-ink"
-      >
-        {isSignUp ? "Already have an account? Sign in" : "New here? Create an account"}
-      </button>
+      </div>
     </div>
   );
 }

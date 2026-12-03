@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { DM_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
+const display = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+});
 
 export const metadata: Metadata = {
-  title: "Verve | Speak with confidence",
+  title: "PrepRoom - AI Job Simulator",
   description:
-    "Verve is an AI job simulator. Practise interviews and team leadership, and get honest feedback.",
+    "Practise real interviews and workplace scenarios with AI characters and get evidence-based feedback.",
 };
 
-// Runs before the page paints, so there is no flash of the wrong theme.
-const themeScript = `(function(){try{var t=localStorage.getItem('verve-theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+const themeScript = `try{var t=localStorage.getItem("theme")||"dark";document.documentElement.classList.toggle("dark",t==="dark")}catch(e){}`;
 
 export default function RootLayout({
   children,
@@ -20,18 +23,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      lang="en"
-      className={inter.variable}
-      data-theme="dark"
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
+      <body className={`${sans.variable} ${display.variable} font-sans`}>
         {children}
-        
       </body>
     </html>
   );
