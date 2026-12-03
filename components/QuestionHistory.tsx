@@ -34,7 +34,7 @@ const STATUS_TEXT: Record<Status, string> = {
 };
 
 const inputClass =
-  "w-full rounded-md border border-line bg-surface px-3 py-2.5 text-sm text-ink " +
+  "w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink " +
   "focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
 
 function shortDate(iso: string) {
@@ -141,7 +141,7 @@ export default function QuestionHistory({ userId }: { userId: string }) {
 
   return (
     <section className="mx-auto max-w-3xl">
-      <h2 className="text-2xl font-semibold">History</h2>
+      <h2 className="page-title">History</h2>
       <p className="mt-1 text-sm text-muted">
         Every question you answered is saved here. Practise the ones that went
         badly until they become Mastered.
@@ -157,7 +157,7 @@ export default function QuestionHistory({ userId }: { userId: string }) {
             className={
               "rounded-full border px-3 py-1 text-xs transition-colors " +
               (filter === f.id
-                ? "border-accent bg-accent text-white"
+                ? "border-accent rounded-fullrounded-full bg-spark px- px- text-white"
                 : "border-line bg-surface text-muted hover:text-ink")
             }
           >
@@ -178,7 +178,7 @@ export default function QuestionHistory({ userId }: { userId: string }) {
             const open = openId === q.id;
             const fb = feedback[q.id];
             return (
-              <div key={q.id} className="rounded-lg border border-line bg-surface p-4">
+              <div key={q.id} className="rounded-2xl border border-line bg-surface p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <p className="text-muted">
                     {q.role ?? "Interview"} at {q.company ?? "Company"} | {shortDate(q.created_at)}
@@ -208,7 +208,7 @@ export default function QuestionHistory({ userId }: { userId: string }) {
                       setDraft("");
                       setError("");
                     }}
-                    className="rounded-md bg-accent px-4 py-1.5 text-xs font-medium text-white hover:bg-accentDark"
+                    className="rounded-fullrounded-full bg-spark px- px-4 py-1.5 text-xs font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark"
                   >
                     {open ? "Close" : "Practise again"}
                   </button>
@@ -248,13 +248,13 @@ export default function QuestionHistory({ userId }: { userId: string }) {
                     <button
                       onClick={() => check(q)}
                       disabled={busyId === q.id}
-                      className="rounded-md bg-strong px-4 py-2 text-xs font-medium text-white hover:opacity-90 disabled:opacity-50"
+                      className="rounded-full bg-strong px-4 py-2 text-xs font-medium text-white hover:opacity-90 disabled:opacity-50"
                     >
                       {busyId === q.id ? "Checking..." : "Get feedback"}
                     </button>
 
                     {fb && (
-                      <div className="rounded-md border border-line p-4 text-sm leading-relaxed">
+                      <div className="rounded-xl border border-line p-4 text-sm leading-relaxed">
                         <p className="text-lg font-semibold text-accent">
                           {fb.score}/10
                           <span className="ml-2 text-xs font-normal text-muted">

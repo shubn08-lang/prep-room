@@ -131,9 +131,9 @@ export default function TeamScenario(_props: Props) {
             <button
               key={m}
               onClick={() => setMode(m)}
-              className={`rounded-md border px-4 py-2 text-sm font-medium capitalize ${
+              className={`rounded-xl border px-4 py-2 text-sm font-medium capitalize ${
                 mode === m
-                  ? "border-accent bg-accent text-white"
+                  ? "border-accent rounded-fullrounded-full bg-spark px- px- text-white"
                   : "border-line bg-side"
               }`}
             >
@@ -152,7 +152,7 @@ export default function TeamScenario(_props: Props) {
             <button
               key={s.id}
               onClick={() => startMeeting(s.id)}
-              className="rounded-lg border border-line bg-side p-5 text-left hover:border-accent"
+              className="rounded-2xl border border-line bg-side p-5 text-left hover:border-accent"
             >
               <div className="font-semibold">{s.title}</div>
               <div className="mt-1 text-sm opacity-70">{s.summary}</div>
@@ -168,7 +168,7 @@ export default function TeamScenario(_props: Props) {
     return (
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Debrief: {scenario.title}</h1>
-        <div className="mt-4 rounded-lg border border-line bg-side p-5">
+        <div className="mt-4 rounded-2xl border border-line bg-side p-5">
           <div className="text-4xl font-semibold">{debrief.overall}/100</div>
           <p className="mt-3">{debrief.summary}</p>
         </div>
@@ -176,7 +176,7 @@ export default function TeamScenario(_props: Props) {
         <h2 className="mt-6 text-lg font-semibold">Skills</h2>
         <div className="mt-3 space-y-3">
           {debrief.rubric.map((r) => (
-            <div key={r.skill} className="rounded-lg border border-line bg-side p-4">
+            <div key={r.skill} className="rounded-2xl border border-line bg-side p-4">
               <div className="flex items-center justify-between">
                 <span className="font-medium">{r.skill}</span>
                 <span className="font-semibold">{r.score}/10</span>
@@ -188,7 +188,7 @@ export default function TeamScenario(_props: Props) {
         </div>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-lg border border-line bg-side p-4">
+          <div className="rounded-2xl border border-line bg-side p-4">
             <h3 className="font-semibold">Strengths</h3>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
               {debrief.strengths.map((s, i) => (
@@ -196,7 +196,7 @@ export default function TeamScenario(_props: Props) {
               ))}
             </ul>
           </div>
-          <div className="rounded-lg border border-line bg-side p-4">
+          <div className="rounded-2xl border border-line bg-side p-4">
             <h3 className="font-semibold">To improve</h3>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
               {debrief.improvements.map((s, i) => (
@@ -209,13 +209,13 @@ export default function TeamScenario(_props: Props) {
         <div className="mt-6 flex gap-3">
           <button
             onClick={() => startMeeting(scenario.id)}
-            className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accentDark"
+            className="rounded-fullrounded-full bg-spark px- px-4 py-2 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark"
           >
             Try this scenario again
           </button>
           <button
             onClick={reset}
-            className="rounded-md border border-line bg-side px-4 py-2 text-sm font-medium"
+            className="rounded-xl border border-line bg-side px-4 py-2 text-sm font-medium"
           >
             Choose another scenario
           </button>
@@ -234,13 +234,13 @@ export default function TeamScenario(_props: Props) {
         </div>
         <button
           onClick={reset}
-          className="rounded-md border border-line bg-side px-3 py-1.5 text-sm"
+          className="rounded-xl border border-line bg-side px-3 py-1.5 text-sm"
         >
           Leave
         </button>
       </div>
 
-      <div className="mt-4 rounded-lg border border-line bg-side p-4 text-sm">
+      <div className="mt-4 rounded-2xl border border-line bg-side p-4 text-sm">
         <p>{scenario.brief}</p>
         <p className="mt-2 font-medium">Your goal: {scenario.goal}</p>
         <p className="mt-2 opacity-70">
@@ -252,12 +252,12 @@ export default function TeamScenario(_props: Props) {
         {messages.map((m, i) =>
           m.speaker === "You" ? (
             <div key={i} className="flex justify-end">
-              <div className="max-w-[80%] rounded-lg bg-accent px-4 py-2 text-white">
+              <div className="max-w-[80%] rounded-2xl rounded-fullrounded-full bg-spark px- px- px-4 py-2 text-white">
                 {m.text}
               </div>
             </div>
           ) : (
-            <div key={i} className="max-w-[80%] rounded-lg border border-line bg-side px-4 py-2">
+            <div key={i} className="max-w-[80%] rounded-2xl border border-line bg-side px-4 py-2">
               <div className="flex items-center gap-2 text-sm font-semibold">
                 {m.speaker}
                 {m.mood && (
@@ -275,7 +275,7 @@ export default function TeamScenario(_props: Props) {
       </div>
 
       {mode === "practice" && coachTip && (
-        <div className="mt-4 rounded-lg border border-accent p-3 text-sm">
+        <div className="mt-4 rounded-2xl border border-accent p-3 text-sm">
           <span className="font-semibold">Coach: </span>
           {coachTip}
         </div>
@@ -297,7 +297,7 @@ export default function TeamScenario(_props: Props) {
               }}
               rows={3}
               placeholder="Write your message to the team"
-              className="w-full rounded-md border border-line bg-side p-3"
+              className="w-full rounded-xl border border-line bg-side p-3"
               disabled={loading}
             />
             <div className="mt-2 flex items-center justify-between">
@@ -308,14 +308,14 @@ export default function TeamScenario(_props: Props) {
                 <button
                   onClick={send}
                   disabled={loading || !input.trim()}
-                  className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accentDark disabled:opacity-50"
+                  className="rounded-fullrounded-full bg-spark px- px-4 py-2 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark disabled:opacity-50"
                 >
                   Send
                 </button>
                 <button
                   onClick={endMeeting}
                   disabled={loading || leaderCount < 1}
-                  className="rounded-md border border-line bg-side px-4 py-2 text-sm font-medium disabled:opacity-50"
+                  className="rounded-xl border border-line bg-side px-4 py-2 text-sm font-medium disabled:opacity-50"
                 >
                   End meeting and get debrief
                 </button>
@@ -326,7 +326,7 @@ export default function TeamScenario(_props: Props) {
           <button
             onClick={endMeeting}
             disabled={loading}
-            className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accentDark disabled:opacity-50"
+            className="rounded-fullrounded-full bg-spark px- px-4 py-2 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark disabled:opacity-50"
           >
             {loading ? "Preparing debrief..." : "Get debrief"}
           </button>

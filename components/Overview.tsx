@@ -114,15 +114,15 @@ export default function Overview({ userId, email, onNavigate }: Props) {
           { label: "Average score", value: average === null ? "-" : String(average) },
           { label: "Best score", value: best === null ? "-" : String(best) },
         ].map((s) => (
-          <div key={s.label} className="rounded-lg border border-line bg-surface p-4">
+          <div key={s.label} className="rounded-2xl border border-line bg-surface p-4">
             <p className="text-xs font-medium uppercase tracking-wide text-muted">{s.label}</p>
-            <p className="mt-2 text-3xl font-semibold">{s.value}</p>
+            <p className="mt-2 font-display text-3xl font-bold">{s.value}</p>
           </div>
         ))}
       </div>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <div className="rounded-lg border border-line bg-surface p-5">
+        <div className="rounded-2xl border border-line bg-surface p-5">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">
               Profile strength
@@ -130,7 +130,7 @@ export default function Overview({ userId, email, onNavigate }: Props) {
             <p className="text-lg font-semibold text-accent">{strength}%</p>
           </div>
           <div className="mt-3 h-1.5 rounded-full bg-line">
-            <div className="h-full rounded-full bg-accent" style={{ width: `${strength}%` }} />
+            <div className="h-full rounded-full rounded-fullrounded-full bg-spark px- px-" style={{ width: `${strength}%` }} />
           </div>
           <ul className="mt-4 space-y-2 text-sm">
             {checklist.map((c) => (
@@ -138,7 +138,7 @@ export default function Overview({ userId, email, onNavigate }: Props) {
                 <span
                   className={
                     "flex h-4 w-4 shrink-0 items-center justify-center rounded-full border text-[10px] " +
-                    (c.done ? "border-accent bg-accent text-white" : "border-line text-transparent")
+                    (c.done ? "border-accent rounded-fullrounded-full bg-spark px- px- text-white" : "border-line text-transparent")
                   }
                 >
                   ✓
@@ -149,7 +149,7 @@ export default function Overview({ userId, email, onNavigate }: Props) {
           </ul>
         </div>
 
-        <div className="rounded-lg border border-line bg-surface p-5">
+        <div className="rounded-2xl border border-line bg-surface p-5">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">
             What to improve next
           </h3>
@@ -178,7 +178,7 @@ export default function Overview({ userId, email, onNavigate }: Props) {
           <button
             key={a.view}
             onClick={() => onNavigate(a.view)}
-            className="rounded-lg border border-line bg-surface p-4 text-left transition-colors hover:border-accent"
+            className="rounded-2xl border border-line bg-surface p-4 text-left transition-colors hover:border-accent"
           >
             <p className="text-sm font-semibold">{a.title}</p>
             <p className="mt-1 text-xs leading-relaxed text-muted">{a.text}</p>

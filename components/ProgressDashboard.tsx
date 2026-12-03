@@ -25,9 +25,9 @@ function shortDate(iso: string) {
 
 function StatCard({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-lg border border-line bg-surface p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4">
       <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
-      <p className="mt-2 text-3xl font-semibold text-ink">{value}</p>
+      <p className="mt-2 font-display text-3xl font-bold text-ink">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
@@ -97,7 +97,7 @@ export default function ProgressDashboard({ userId }: { userId: string }) {
   if (scored.length === 0) {
     return (
       <section className="mx-auto max-w-3xl">
-        <h2 className="text-2xl font-semibold">Your progress</h2>
+        <h2 className="page-title">Your progress</h2>
         <p className="mt-2 text-sm text-muted">
           No finished interviews yet. Complete one in the Interview tab and your
           results will appear here.
@@ -139,7 +139,7 @@ export default function ProgressDashboard({ userId }: { userId: string }) {
 
   return (
     <section className="mx-auto max-w-3xl">
-      <h2 className="text-2xl font-semibold">Your progress</h2>
+      <h2 className="page-title">Your progress</h2>
       <p className="mt-1 text-sm text-muted">Based on your saved interviews.</p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-4">
@@ -156,7 +156,7 @@ export default function ProgressDashboard({ userId }: { userId: string }) {
       <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-muted">
         Score over time
       </h3>
-      <div className="mt-3 rounded-lg border border-line bg-surface p-4">
+      <div className="mt-3 rounded-2xl border border-line bg-surface p-4">
         <ScoreChart points={points} />
       </div>
 
@@ -165,7 +165,7 @@ export default function ProgressDashboard({ userId }: { userId: string }) {
           <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-muted">
             Average by skill
           </h3>
-          <div className="mt-3 space-y-4 rounded-lg border border-line bg-surface p-4">
+          <div className="mt-3 space-y-4 rounded-2xl border border-line bg-surface p-4">
             {skills.map((s) => (
               <div key={s.name}>
                 <div className="flex justify-between text-sm">
@@ -174,7 +174,7 @@ export default function ProgressDashboard({ userId }: { userId: string }) {
                 </div>
                 <div className="mt-1.5 h-1.5 rounded-full bg-line">
                   <div
-                    className="h-full rounded-full bg-accent"
+                    className="h-full rounded-full rounded-fullrounded-full bg-spark px- px-"
                     style={{ width: `${s.avg * 10}%` }}
                   />
                 </div>
@@ -194,7 +194,7 @@ export default function ProgressDashboard({ userId }: { userId: string }) {
       <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-muted">
         Recent attempts
       </h3>
-      <div className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
+      <div className="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">
         {recent.map((r) => (
           <div key={r.id} className="flex items-center justify-between p-4 text-sm">
             <div>

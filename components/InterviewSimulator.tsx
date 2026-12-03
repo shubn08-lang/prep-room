@@ -26,7 +26,7 @@ type ChatItem = Message & { coachTip?: string };
 type Stage = "setup" | "interview" | "debrief";
 
 const inputClass =
-  "w-full rounded-md border border-line bg-surface px-3 py-2.5 text-sm text-ink " +
+  "w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink " +
   "focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
 
 const MODES: { value: Mode; title: string; text: string }[] = [
@@ -43,7 +43,7 @@ const MODES: { value: Mode; title: string; text: string }[] = [
 ];
 
 function cardClass(selected: boolean) {
-  const base = "block cursor-pointer rounded-lg border p-4 transition-colors ";
+  const base = "block cursor-pointer rounded-2xl border p-4 transition-colors ";
   return (
     base +
     (selected
@@ -345,7 +345,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
   if (stage === "setup") {
     return (
       <section className="mx-auto max-w-2xl">
-        <h2 className="text-2xl font-semibold">Set up your interview</h2>
+        <h2 className="page-title">Set up your interview</h2>
         <p className="mt-1 text-sm text-muted">
           Choose the job, the company and how the interviewer should behave.
         </p>
@@ -393,7 +393,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
                   className={
                     "rounded-full border px-3 py-1 text-xs transition-colors " +
                     (config.company === c.name
-                      ? "border-accent bg-accent text-white"
+                      ? "border-accent rounded-fullrounded-full bg-spark px- px- text-white"
                       : "border-line bg-surface text-muted hover:text-ink")
                   }
                 >
@@ -475,7 +475,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
           <button
             onClick={startInterview}
             disabled={busy}
-            className="rounded-md bg-accent px-6 py-2.5 text-sm font-medium text-white hover:bg-accentDark disabled:opacity-50"
+            className="rounded-fullrounded-full bg-spark px- px-6 py-2.5 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark disabled:opacity-50"
           >
             Start interview
           </button>
@@ -500,7 +500,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
         </p>
         <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-line">
           <div
-            className="h-full bg-accent transition-all"
+            className="h-full rounded-fullrounded-full bg-spark px- px- transition-all"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -518,11 +518,11 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
       <div className="mt-6 space-y-5">
         {chat.map((m, i) =>
           m.role === "assistant" ? (
-            <div key={i} className="max-w-[85%]">
+            <div key={i} className="max-w-[85%] animate-fade-up">
               <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">
                 Interviewer
               </p>
-              <div className="whitespace-pre-wrap rounded-lg border border-line bg-surface px-4 py-3 text-sm leading-relaxed">
+              <div className="whitespace-pre-wrap rounded-2xl border border-line bg-surface px-4 py-3 text-sm leading-relaxed">
                 {m.content}
               </div>
               {m.coachTip && (
@@ -533,11 +533,11 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
               )}
             </div>
           ) : (
-            <div key={i} className="ml-auto max-w-[85%]">
+            <div key={i} className="ml-auto max-w-[85%] animate-fade-up">
               <p className="mb-1 text-right text-xs font-medium uppercase tracking-wide text-muted">
                 You
               </p>
-              <div className="whitespace-pre-wrap rounded-lg bg-strong px-4 py-3 text-sm leading-relaxed text-white">
+              <div className="whitespace-pre-wrap rounded-2xl bg-strong px-4 py-3 text-sm leading-relaxed text-white">
                 {m.content}
               </div>
             </div>
@@ -562,7 +562,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
               type="button"
               onClick={toggleMic}
               disabled={busy || allAnswered}
-              className="flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-1.5 text-xs font-medium hover:border-muted disabled:opacity-50"
+              className="flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium hover:border-muted disabled:opacity-50"
             >
               <span
                 className={
@@ -633,7 +633,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
           <button
             onClick={sendAnswer}
             disabled={busy || allAnswered || !input.trim()}
-            className="rounded-md bg-accent px-5 py-2 text-sm font-medium text-white hover:bg-accentDark disabled:opacity-50"
+            className="rounded-fullrounded-full bg-spark px- px-5 py-2 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark disabled:opacity-50"
           >
             Send answer
           </button>

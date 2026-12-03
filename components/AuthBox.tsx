@@ -5,7 +5,7 @@ import type { FormEvent } from "react";
 import { supabase } from "@/lib/supabase";
 
 const inputClass =
-  "mt-2 w-full rounded-lg border border-line bg-paper px-3 py-3 text-sm text-ink " +
+  "mt-2 w-full rounded-2xl border border-line bg-paper px-3 py-3 text-sm text-ink " +
   "focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
 const labelClass =
   "block text-xs font-semibold uppercase tracking-wide text-muted";
@@ -74,7 +74,7 @@ export default function AuthBox() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-full bg-spark py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition hover:bg-sparkDark disabled:opacity-50"
+            className="w-full rounded-fullrounded-full bg-spark px- py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition rounded-full bg-spark px- disabled:opacity-50"
           >
             {loading ? "Please wait..." : isSignUp ? "Create account" : "Sign in"}
           </button>

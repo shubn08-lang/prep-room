@@ -14,7 +14,7 @@ type ResumeResult = {
 };
 
 const inputClass =
-  "w-full rounded-md border border-line bg-surface px-3 py-2.5 text-sm text-ink " +
+  "w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink " +
   "focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
 
 const headingClass = "text-sm font-semibold uppercase tracking-wide text-muted";
@@ -60,9 +60,9 @@ export default function ResumeCheck() {
         <div className="flex items-end justify-between border-b border-line pb-6">
           <div>
             <p className="text-sm text-muted">Resume check for {role}</p>
-            <h2 className="text-2xl font-semibold">Overall score</h2>
+            <h2 className="page-title">Overall score</h2>
           </div>
-          <p className="text-5xl font-semibold text-accent">
+          <p className="font-display text-5xl font-bold text-accent">
             {result.overall}
             <span className="text-lg text-muted">/100</span>
           </p>
@@ -82,7 +82,7 @@ export default function ResumeCheck() {
         )}
 
         <h3 className={"mt-10 " + headingClass}>Section scores</h3>
-        <div className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
+        <div className="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">
           {result.sections.map((s) => (
             <div key={s.name} className="p-4">
               <div className="flex items-center justify-between">
@@ -91,7 +91,7 @@ export default function ResumeCheck() {
               </div>
               <div className="mt-2 h-1.5 rounded-full bg-line">
                 <div
-                  className="h-full rounded-full bg-accent"
+                  className="h-full rounded-full rounded-fullrounded-full bg-spark px- px-"
                   style={{ width: `${s.score * 10}%` }}
                 />
               </div>
@@ -134,7 +134,7 @@ export default function ResumeCheck() {
             </p>
             <div className="mt-3 space-y-4">
               {result.rewrites.map((r, i) => (
-                <div key={i} className="rounded-lg border border-line bg-surface p-4 text-sm">
+                <div key={i} className="rounded-2xl border border-line bg-surface p-4 text-sm">
                   <p className="text-xs font-medium uppercase tracking-wide text-muted">Before</p>
                   <p className="mt-1 leading-relaxed text-muted">{r.original}</p>
                   <p className="mt-3 text-xs font-medium uppercase tracking-wide text-accent">After</p>
@@ -148,7 +148,7 @@ export default function ResumeCheck() {
 
         <button
           onClick={() => setResult(null)}
-          className="mt-10 rounded-md bg-strong px-5 py-2.5 text-sm font-medium text-white hover:opacity-90"
+          className="mt-10 rounded-full bg-strong px-5 py-2.5 text-sm font-medium text-white hover:opacity-90"
         >
           Check another version
         </button>
@@ -158,7 +158,7 @@ export default function ResumeCheck() {
 
   return (
     <section className="mx-auto max-w-2xl">
-      <h2 className="text-2xl font-semibold">Resume check</h2>
+      <h2 className="page-title">Resume check</h2>
       <p className="mt-1 text-sm text-muted">
         Paste your resume as plain text and get a score, gaps and better wording.
       </p>
@@ -194,7 +194,7 @@ export default function ResumeCheck() {
         <button
           onClick={check}
           disabled={busy}
-          className="rounded-md bg-accent px-6 py-2.5 text-sm font-medium text-white hover:bg-accentDark disabled:opacity-50"
+          className="rounded-fullrounded-full bg-spark px- px-6 py-2.5 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark disabled:opacity-50"
         >
           {busy ? "Checking your resume..." : "Check my resume"}
         </button>

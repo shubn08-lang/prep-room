@@ -16,7 +16,7 @@ type Item = {
 const MAX_GOALS = 8;
 
 const inputClass =
-  "w-full rounded-md border border-line bg-surface px-3 py-2.5 text-sm text-ink " +
+  "w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink " +
   "focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
 
 function errorMessage(e: unknown) {
@@ -226,7 +226,7 @@ export default function VisionBoard({ userId }: { userId: string }) {
 
   return (
     <section className="mx-auto max-w-3xl">
-      <h2 className="text-2xl font-semibold">Vision board</h2>
+      <h2 className="page-title">Vision board</h2>
       <p className="mt-1 text-sm text-muted">
         Put your career goals where you can see them, then get affirmations that
         keep your practice going.
@@ -234,7 +234,7 @@ export default function VisionBoard({ userId }: { userId: string }) {
 
       {error && <p className="mt-4 text-sm text-red-700">{error}</p>}
 
-      <div className="mt-8 rounded-lg border border-line bg-surface p-5">
+      <div className="mt-8 rounded-2xl border border-line bg-surface p-5">
         <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">
           Add a goal
         </h3>
@@ -275,7 +275,7 @@ export default function VisionBoard({ userId }: { userId: string }) {
             {image && (
               <div className="mt-3 flex items-center gap-3">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image} alt="Preview" className="h-16 w-24 rounded-md object-cover" />
+                <img src={image} alt="Preview" className="h-16 w-24 rounded-xl object-cover" />
                 <button
                   type="button"
                   onClick={() => {
@@ -292,7 +292,7 @@ export default function VisionBoard({ userId }: { userId: string }) {
           <button
             onClick={addGoal}
             disabled={saving}
-            className="rounded-md bg-accent px-5 py-2 text-sm font-medium text-white hover:bg-accentDark disabled:opacity-50"
+            className="rounded-fullrounded-full bg-spark px- px-5 py-2 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark disabled:opacity-50"
           >
             {saving ? "Saving..." : "Add to my board"}
           </button>
@@ -311,7 +311,7 @@ export default function VisionBoard({ userId }: { userId: string }) {
           {items.map((item) => (
             <div
               key={item.id}
-              className="overflow-hidden rounded-lg border border-line bg-surface"
+              className="overflow-hidden rounded-2xl border border-line bg-surface"
             >
               {item.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -361,7 +361,7 @@ export default function VisionBoard({ userId }: { userId: string }) {
       {affirmations.length > 0 && (
         <ul className="mt-5 space-y-2 text-sm leading-relaxed">
           {affirmations.map((a, i) => (
-            <li key={i} className="rounded-md border border-line bg-surface px-4 py-3">
+            <li key={i} className="rounded-xl border border-line bg-surface px-4 py-3">
               {a}
             </li>
           ))}
@@ -371,7 +371,7 @@ export default function VisionBoard({ userId }: { userId: string }) {
       <button
         onClick={generate}
         disabled={generating || items.length === 0}
-        className="mt-5 rounded-md bg-strong px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
+        className="mt-5 rounded-full bg-strong px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-50"
       >
         {generating
           ? "Writing your affirmations..."

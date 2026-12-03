@@ -60,7 +60,7 @@ export default function Home() {
               </div>
               <button
                 onClick={() => setShowAuth(true)}
-                className="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accentDark"
+                className="rounded-fullrounded-full bg-spark px- px-4 py-2 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark"
               >
                 Sign in / Sign up
               </button>

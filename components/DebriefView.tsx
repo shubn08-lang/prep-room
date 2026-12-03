@@ -27,7 +27,7 @@ function ListBlock({ title, items }: { title: string; items: string[] }) {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-line bg-surface p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4">
       <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
       <p className="mt-2 text-2xl font-semibold">{value}</p>
     </div>
@@ -44,7 +44,7 @@ function RatingCard({ label, rating }: { label: string; rating: Rating | null })
           ? "text-red-700"
           : "text-muted";
   return (
-    <div className="rounded-lg border border-line bg-surface p-4">
+    <div className="rounded-2xl border border-line bg-surface p-4">
       <p className="text-xs font-medium uppercase tracking-wide text-muted">{label}</p>
       <p className={"mt-2 text-xl font-semibold " + color}>
         {rating ?? "Not enough data"}
@@ -62,9 +62,9 @@ export default function DebriefView({ debrief, onRestart, restartLabel }: Props)
       <div className="flex items-end justify-between border-b border-line pb-6">
         <div>
           <p className="text-sm text-muted">Your debrief</p>
-          <h2 className="text-2xl font-semibold">Overall score</h2>
+          <h2 className="page-title">Overall score</h2>
         </div>
-        <p className="text-5xl font-semibold text-accent">
+        <p className="font-display text-5xl font-bold text-accent">
           {debrief.overall}
           <span className="text-lg text-muted">/100</span>
         </p>
@@ -75,7 +75,7 @@ export default function DebriefView({ debrief, onRestart, restartLabel }: Props)
       <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-muted">
         Rubric
       </h3>
-      <div className="mt-3 divide-y divide-line rounded-lg border border-line bg-surface">
+      <div className="mt-3 divide-y divide-line rounded-2xl border border-line bg-surface">
         {debrief.rubric.map((r) => (
           <div key={r.skill} className="p-4">
             <div className="flex items-center justify-between">
@@ -84,7 +84,7 @@ export default function DebriefView({ debrief, onRestart, restartLabel }: Props)
             </div>
             <div className="mt-2 h-1.5 rounded-full bg-line">
               <div
-                className="h-full rounded-full bg-accent"
+                className="h-full rounded-full rounded-fullrounded-full bg-spark px- px-"
                 style={{ width: `${r.score * 10}%` }}
               />
             </div>
@@ -180,7 +180,7 @@ export default function DebriefView({ debrief, onRestart, restartLabel }: Props)
 
       <button
         onClick={onRestart}
-        className="mt-10 rounded-md bg-strong px-5 py-2.5 text-sm font-medium text-white hover:opacity-90"
+        className="mt-10 rounded-full bg-strong px-5 py-2.5 text-sm font-medium text-white hover:opacity-90"
       >
         {restartLabel ?? "Start another interview"}
       </button>

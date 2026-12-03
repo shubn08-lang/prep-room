@@ -32,7 +32,7 @@ function Chip({
   const color =
     good === null ? "text-muted" : good ? "text-accent" : "text-amber-700";
   return (
-    <div className="rounded-md border border-line px-3 py-2">
+    <div className="rounded-xl border border-line px-3 py-2">
       <p className="text-xs text-muted">{label}</p>
       <p className={"text-sm font-medium " + color}>{value}</p>
     </div>
@@ -54,7 +54,7 @@ export default function BodyCamera({ registerSummary, registerControls }: Props)
   const active = status === "on" || status === "loading";
 
   return (
-    <div className="mt-6 rounded-lg border border-line bg-surface p-4">
+    <div className="mt-6 rounded-2xl border border-line bg-surface p-4">
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-medium">Body language practice</p>
@@ -66,7 +66,7 @@ export default function BodyCamera({ registerSummary, registerControls }: Props)
         </div>
         <button
           onClick={active ? stop : start}
-          className="shrink-0 rounded-md border border-line px-3 py-1.5 text-xs font-medium hover:border-muted"
+          className="shrink-0 rounded-full border border-line px-3 py-1.5 text-xs font-medium hover:border-muted"
         >
           {active ? "Turn off camera" : "Turn on camera"}
         </button>
@@ -79,7 +79,7 @@ export default function BodyCamera({ registerSummary, registerControls }: Props)
           ref={videoRef}
           muted
           playsInline
-          className="h-32 w-44 rounded-md bg-strong object-cover"
+          className="h-32 w-44 rounded-full bg-strong object-cover"
           style={{ transform: "scaleX(-1)" }}
         />
         <div className="min-w-[220px] flex-1">

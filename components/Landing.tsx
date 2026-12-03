@@ -228,7 +228,7 @@ export default function Landing({ onStart }: Props) {
             </button>
             <button
               onClick={onStart}
-              className="rounded-full bg-spark px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-spark/30 transition hover:bg-sparkDark"
+              className="rounded-fullrounded-full bg-spark px- px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-spark/30 transition rounded-full bg-spark px-"
             >
               Get started
             </button>
@@ -247,7 +247,7 @@ export default function Landing({ onStart }: Props) {
           />
         )}
         <div className="absolute inset-0 -z-10 bg-[#060A12]/70" />
-        <div className="absolute -left-32 top-10 -z-10 h-96 w-96 animate-glow rounded-full bg-spark/30 blur-3xl" />
+        <div className="absolute -left-32 top-10 -z-10 h-96 w-96 animate-glow rounded-fullrounded-full bg-spark px-/30 blur-3xl" />
         <div
           className="absolute right-0 top-40 -z-10 h-[28rem] w-[28rem] animate-glow rounded-full bg-teal/20 blur-3xl"
           style={{ animationDelay: "2s" }}
@@ -264,7 +264,7 @@ export default function Landing({ onStart }: Props) {
         <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 pb-20 pt-36 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
             <p className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-spark" />
+              <span className="h-1.5 w-1.5 rounded-fullrounded-full bg-spark px-" />
               AI job simulator
             </p>
             <h1
@@ -287,7 +287,7 @@ export default function Landing({ onStart }: Props) {
             >
               <button
                 onClick={onStart}
-                className="flex items-center gap-2 rounded-full bg-spark px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition hover:-translate-y-0.5 hover:bg-sparkDark"
+                className="flex items-center gap-2 rounded-fullrounded-full bg-spark px- px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition hover:-translate-y-0.5 rounded-full bg-spark px-"
               >
                 Start practising
                 <Icon name="arrow" className="h-4 w-4" />
@@ -453,7 +453,7 @@ export default function Landing({ onStart }: Props) {
             </p>
             <button
               onClick={onStart}
-              className="mt-8 rounded-full bg-spark px-9 py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition hover:-translate-y-0.5 hover:bg-sparkDark"
+              className="mt-8 rounded-fullrounded-full bg-spark px- px-9 py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition hover:-translate-y-0.5 rounded-full bg-spark px-"
             >
               Create my free account
             </button>

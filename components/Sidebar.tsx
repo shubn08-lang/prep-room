@@ -63,7 +63,7 @@ export default function Sidebar({ view, onChange, email, onSignOut }: Props) {
               key={n.id}
               onClick={() => onChange(n.id)}
               className={
-                "block w-full rounded-md border-l-2 px-3 py-2.5 text-left text-sm tracking-wide transition-colors " +
+                "block w-full rounded-xl border-l-2 px-3 py-2.5 text-left text-sm tracking-wide transition-colors " +
                 (view === n.id
                   ? "border-accent bg-strong/60 text-ink"
                   : "border-transparent text-muted hover:text-ink")
