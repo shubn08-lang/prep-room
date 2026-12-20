@@ -17,3 +17,11 @@ next-env.d.ts
 .auth-state.json
 .next-dev.log
 baseline/
+
+
+debug-*.js
+debug-*.png
+test-*.js
+scratch/
+.auth-state.json
+baseline/

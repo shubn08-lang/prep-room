@@ -17,3 +17,11 @@
 - Never say a task is done until you ran `npm run build`, opened the page in Playwright,
   screenshotted it at 1440px and 390px in dark AND light mode, and looked at the screenshots.
 - Work on ONE task at a time. Commit after each task. Keep PROGRESS.md updated.
+
+## Working rules (no scratch files)
+- NEVER create debug-*, test-*, or one-off scripts in the project root. If a temporary script
+  is truly needed, put it in /scratch and delete it when the task is done.
+- If a login or automation step fails twice, STOP and tell me what happened. Do not try
+  new variations, and do not write new scripts to investigate.
+- Do not start dev servers. The server is already running on http://localhost:3000.
+- Use only the existing signin-flow.js and take-audit-screenshots.js for screenshots.

@@ -39,7 +39,7 @@ console.log(`Using test email: ${testEmail}`);
   const page = await context.newPage();
 
   // Step 1: Navigate to the app
-  await page.goto('http://localhost:3007', { waitUntil: 'networkidle' });
+  await page.goto('http://localhost:3000', { waitUntil: 'networkidle' });
 
   let signedIn = false;
 
@@ -73,34 +73,26 @@ console.log(`Using test email: ${testEmail}`);
       console.log(`Attempt ${attempt + 1}: email input not found yet, waiting...`);
     }
 
-    // If still not found inputs, try signing in via Supabase directly from the page context
-    if (!emailInputFound) {
-      console.log('Input not found via DOM - attempting Supabase sign-in...');
+    // Even if inputs not found in DOM, try clicking Sign in / Sign up button instead
+    // since the app may use Supabase auth state rather than form submission
+    let supabaseSignedIn = false;
 
-      // Try to access Supabase and sign in
+    if (!emailInputFound) {
+      console.log('Input not found via DOM - attempting Supabase sign-in from app state...');
+
+      // Try to access Supabase and establish session from the page context
       try {
-        // First sign up if needed, then sign in
         await page.evaluate(async () => {
           if (typeof supabase !== 'undefined') {
-            console.log('Supabase available, attempting sign in with TEST_EMAIL...');
+            console.log('Supabase available, attempting to sign in with TEST_EMAIL...');
             const { error } = await supabase.auth.signInWithPassword({
               email: 'verve.test@gmail.com',
               password: '123456'
             });
             if (error) {
-              console.error('Supabase sign in error (may need sign up first):', error.message);
-              // Try sign up
-              const { error: signUpError } = await supabase.auth.signUp({
-                email: 'verve.test@gmail.com',
-                password: '123456'
-              });
-              if (signUpError) {
-                console.error('Sign up error:', signUpError.message);
-              } else {
-                console.log('Sign up successful');
-              }
+              console.error('Supabase sign in error:', error.message);
             } else {
-              console.log('Sign in successful');
+              console.log('Supabase sign in sent, checking session state...');
             }
           } else {
             console.log('Supabase not available in page context');
@@ -119,7 +111,66 @@ console.log(`Using test email: ${testEmail}`);
         if (!stillNotLoggedIn) {
           console.log('Successfully signed in after Supabase sign-in (after ' + (attempt + 1) + ' seconds)');
           signedIn = true;
+          supabaseSignedIn = true;
           break;
+        }
+      }
+    }
+
+    // If still not signed in via Supabase, try the form-based sign-in
+    if (!signedIn && !supabaseSignedIn) {
+      // Check for the Sign in / Sign up button that appears after "Get started"
+      const signinBtn = await page.$('button:has-text("Sign in / Sign up")');
+      if (signinBtn && !(await page.evaluate(el => el.classList.contains('hidden'), signinBtn))) {
+        console.log('Found visible Sign in / Sign up button, clicking it...');
+        await page.click('button:has-text("Sign in / Sign up")');
+        await page.waitForTimeout(2000);
+
+        // Now try to find and fill the inputs
+        for (let attempt = 0; attempt < 10; attempt++) {
+          await page.waitForTimeout(500);
+          const emailInput = await page.$('input[id="email"]');
+          if (emailInput) {
+            emailInputFound = true;
+            console.log(`Email input found after clicking Sign in button (attempt ${attempt + 1})`);
+            break;
+          }
+        }
+
+        if (emailInputFound) {
+          await page.fill('input[id="email"]', testEmail);
+          await page.fill('input[id="password"]', testPassword);
+          console.log('Filled email and password inputs');
+
+          // Submit the form
+          await page.click('button:has-text("Sign in")');
+          console.log('Clicked Sign in');
+
+          // Wait for auth to complete
+          for (let attempt = 0; attempt < 10; attempt++) {
+            await page.waitForTimeout(1000);
+            const stillNotLoggedIn = await page.evaluate(() => {
+              return !document.querySelector('[data-section="overview"]');
+            });
+            if (!stillNotLoggedIn) {
+              console.log('Successfully signed in after ' + (attempt + 1) + ' seconds');
+              signedIn = true;
+              break;
+            }
+          }
+
+          // Final check even if loop didn't break
+          if (!signedIn) {
+            const newlySignedIn = await page.evaluate(() => {
+              return !!document.querySelector('[data-section="overview"]');
+            });
+            if (newlySignedIn) {
+              signedIn = true;
+              console.log('Sign-in completed (verified by overview section)');
+            } else {
+              console.warn('Warning: Sign-in may not have completed fully. Continuing anyway...');
+            }
+          }
         }
       }
     }
