@@ -71,6 +71,16 @@ export default function DebriefView({ debrief, onRestart, restartLabel }: Props)
       </div>
 
       <p className="mt-6 text-sm leading-relaxed">{debrief.summary}</p>
+      {debrief.styleLabel && (
+  <p className="mt-3 text-sm">
+    <span className="font-medium">
+      {debrief.styleWasRandom
+        ? "Your surprise interviewer was: "
+        : "Interviewer style: "}
+    </span>
+    {debrief.styleLabel}
+  </p>
+)}
 
       <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-muted">
         Rubric

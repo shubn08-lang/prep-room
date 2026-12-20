@@ -12,6 +12,7 @@ export type SetupConfig = {
   company: string;
   style: InterviewerStyle;
   mode: Mode;
+  styleId?: string; // set only when the user picks "Other" or "Random"
 };
 
 export type RubricItem = {
@@ -62,6 +63,8 @@ export type Debrief = {
   improvements: string[];
   voice?: VoiceSummary;
   body?: BodyReport;
+  styleLabel?: string; // name of the interviewer style used
+  styleWasRandom?: boolean; // true when the user chose Random
 };
 
 export type Expression = "smiling" | "concerned" | "surprised" | "neutral";

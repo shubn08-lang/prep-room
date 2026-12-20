@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import Groq from "groq-sdk";
 import { TOTAL_QUESTIONS } from "@/lib/config";
+import { findOtherStyle } from "@/lib/interviewerStyles";
+
 import {
   STYLES,
   buildDebriefPrompt,
@@ -43,7 +45,15 @@ function parseConfig(v: unknown): SetupConfig | null {
   const validStyle = Object.keys(STYLES).includes(style);
   if (!role || !company || !validStyle) return null;
   if (mode !== "practice" && mode !== "test") return null;
-  return { role, company, style: style as InterviewerStyle, mode };
+    const styleId = asString(c.styleId);
+  if (styleId && !findOtherStyle(styleId)) return null;
+  return {
+    role,
+    company,
+    style: style as InterviewerStyle,
+    mode,
+    ...(styleId ? { styleId } : {}),
+  };
 }
 
 function parseMessages(v: unknown): Message[] {

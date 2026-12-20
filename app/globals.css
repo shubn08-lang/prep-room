@@ -107,7 +107,7 @@ select {
     @apply hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/10;
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-fullrounded-full bg-spark px- px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-spark/25 transition hover:-translate-y-0.5 rounded-full bg-spark px- disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-spark px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-spark/25 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0;
   }
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 py-2.5 text-sm font-semibold text-ink transition hover:border-muted disabled:opacity-50;

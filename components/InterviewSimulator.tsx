@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { supabase } from "@/lib/supabase";
 import { STYLES } from "@/lib/prompts";
+import { OTHER_STYLES, findOtherStyle } from "@/lib/interviewerStyles";
 import { TOTAL_QUESTIONS } from "@/lib/config";
 import { useSpeechInput } from "@/lib/useSpeechInput";
 import { buildStat, summarizeVoice } from "@/lib/voice";
@@ -24,10 +25,17 @@ import DebriefView from "./DebriefView";
 type Company = { id: string; name: string; trend_notes: string | null };
 type ChatItem = Message & { coachTip?: string };
 type Stage = "setup" | "interview" | "debrief";
+type StyleChoice = InterviewerStyle | "other" | "random";
 
-const inputClass =
-  "w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-sm text-ink " +
-  "focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent";
+// The style that is really used in one interview (random is decided once).
+type Active = {
+  style: InterviewerStyle; // base style sent to the server
+  styleId?: string; // set for the 16 "Other" styles
+  label: string;
+  random: boolean;
+};
+
+const inputClass = "field";
 
 const MODES: { value: Mode; title: string; text: string }[] = [
   {
@@ -74,12 +82,18 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
 export default function InterviewSimulator({ userId }: { userId: string }) {
   const [stage, setStage] = useState<Stage>("setup");
   const [companies, setCompanies] = useState<Company[]>([]);
-  const [config, setConfig] = useState<SetupConfig>({
+  const [config, setConfig] = useState<{
+    role: string;
+    company: string;
+    mode: Mode;
+  }>({
     role: "",
     company: "",
-    style: "friendly",
     mode: "practice",
   });
+  const [styleChoice, setStyleChoice] = useState<StyleChoice>("friendly");
+  const [otherId, setOtherId] = useState<string>(OTHER_STYLES[0].id);
+  const [active, setActive] = useState<Active | null>(null);
   const [chat, setChat] = useState<ChatItem[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -93,6 +107,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
   const usedVoice = useRef(false);
   const voiceStatsRef = useRef<VoiceStat[]>([]);
   const bodySummaryRef = useRef<() => BodyReport | null>(() => null);
+  const activeRef = useRef<Active | null>(null);
 
   const speech = useSpeechInput((text) => {
     usedVoice.current = true;
@@ -130,6 +145,40 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
   const answered = chat.filter((m) => m.role === "user").length;
   const allAnswered = answered >= TOTAL_QUESTIONS;
 
+  // Decide which style this interview will really use.
+  function resolveStyle(): Active {
+    if (styleChoice === "random") {
+      const all: Active[] = [
+        ...(Object.keys(STYLES) as InterviewerStyle[]).map((k) => ({
+          style: k,
+          label: STYLES[k].label,
+          random: true,
+        })),
+        ...OTHER_STYLES.map((s) => ({
+          style: "friendly" as InterviewerStyle,
+          styleId: s.id,
+          label: s.label,
+          random: true,
+        })),
+      ];
+      return all[Math.floor(Math.random() * all.length)];
+    }
+    if (styleChoice === "other") {
+      const s = findOtherStyle(otherId) ?? OTHER_STYLES[0];
+      return {
+        style: "friendly",
+        styleId: s.id,
+        label: s.label,
+        random: false,
+      };
+    }
+    return {
+      style: styleChoice,
+      label: STYLES[styleChoice].label,
+      random: false,
+    };
+  }
+
   function speak(text: string) {
     if (!speakAloud || typeof window === "undefined") return;
     if (!("speechSynthesis" in window)) return;
@@ -149,10 +198,19 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
   }
 
   async function callApi(body: Record<string, unknown>) {
+    const a = activeRef.current;
+    if (!a) throw new Error("Please start the interview again.");
+    const sendConfig: SetupConfig = {
+      role: roleForAi,
+      company: config.company,
+      mode: config.mode,
+      style: a.style,
+      ...(a.styleId ? { styleId: a.styleId } : {}),
+    };
     const res = await fetch("/api/groq-interview", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...body, config: { ...config, role: roleForAi } }),
+      body: JSON.stringify({ ...body, config: sendConfig }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error ?? "Request failed.");
@@ -171,6 +229,11 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
     voiceStatsRef.current = [];
     usedVoice.current = false;
     speech.resetSpan();
+
+    const chosen = resolveStyle();
+    activeRef.current = chosen;
+    setActive(chosen);
+
     setStage("interview");
     try {
       const data = await callApi({
@@ -190,6 +253,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
 
   async function finishInterview(finalChat: ChatItem[]) {
     const body = bodySummaryRef.current();
+    const a = activeRef.current;
     speech.stop();
     stopSpeaking();
     setBusy(true);
@@ -208,6 +272,10 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
       const result: Debrief = { ...scored };
       if (voice) result.voice = voice;
       if (body) result.body = body;
+      if (a) {
+        result.styleLabel = a.label;
+        result.styleWasRandom = a.random;
+      }
 
       setDebrief(result);
       setStage("debrief");
@@ -219,7 +287,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
         scenario_type: "interview",
         company: config.company,
         role: roleForAi,
-        interviewer_style: config.style,
+        interviewer_style: a ? (a.styleId ?? a.style) : "friendly",
         transcript,
         debrief: result,
         overall_score: result.overall,
@@ -326,6 +394,8 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
     setError("");
     setLastStat(null);
     voiceStatsRef.current = [];
+    activeRef.current = null;
+    setActive(null);
     setStage("setup");
   }
 
@@ -334,7 +404,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
     return (
       <>
         {error && (
-          <p className="mx-auto mb-4 max-w-3xl text-sm text-red-700">{error}</p>
+          <p className="mx-auto mb-4 max-w-3xl text-sm text-danger">{error}</p>
         )}
         <DebriefView debrief={debrief} onRestart={restart} />
       </>
@@ -343,6 +413,8 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
 
   // ---------- Screen 1: setup ----------
   if (stage === "setup") {
+    const otherInfo = findOtherStyle(otherId);
+
     return (
       <section className="mx-auto max-w-2xl">
         <h2 className="page-title">Set up your interview</h2>
@@ -393,7 +465,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
                   className={
                     "rounded-full border px-3 py-1 text-xs transition-colors " +
                     (config.company === c.name
-                      ? "border-accent rounded-fullrounded-full bg-spark px- px- text-white"
+                      ? "border-spark bg-spark text-white"
                       : "border-line bg-surface text-muted hover:text-ink")
                   }
                 >
@@ -429,13 +501,13 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
             <legend className="text-sm font-medium">Interviewer behaviour</legend>
             <div className="mt-2 grid gap-3 sm:grid-cols-2">
               {(Object.keys(STYLES) as InterviewerStyle[]).map((key) => (
-                <label key={key} className={cardClass(config.style === key)}>
+                <label key={key} className={cardClass(styleChoice === key)}>
                   <input
                     type="radio"
                     name="style"
                     className="sr-only"
-                    checked={config.style === key}
-                    onChange={() => setConfig({ ...config, style: key })}
+                    checked={styleChoice === key}
+                    onChange={() => setStyleChoice(key)}
                   />
                   <span className="block text-sm font-medium">
                     {STYLES[key].label}
@@ -445,7 +517,55 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
                   </span>
                 </label>
               ))}
+
+              <label className={cardClass(styleChoice === "other")}>
+                <input
+                  type="radio"
+                  name="style"
+                  className="sr-only"
+                  checked={styleChoice === "other"}
+                  onChange={() => setStyleChoice("other")}
+                />
+                <span className="block text-sm font-medium">Other</span>
+                <span className="mt-1 block text-xs text-muted">
+                  Choose from {OTHER_STYLES.length} more behaviours.
+                </span>
+              </label>
+
+              <label className={cardClass(styleChoice === "random")}>
+                <input
+                  type="radio"
+                  name="style"
+                  className="sr-only"
+                  checked={styleChoice === "random"}
+                  onChange={() => setStyleChoice("random")}
+                />
+                <span className="block text-sm font-medium">Random</span>
+                <span className="mt-1 block text-xs text-muted">
+                  A surprise. You find out who it was at the end.
+                </span>
+              </label>
             </div>
+
+            {styleChoice === "other" && (
+              <div className="mt-3">
+                <select
+                  className={inputClass}
+                  value={otherId}
+                  onChange={(e) => setOtherId(e.target.value)}
+                  aria-label="Choose another interviewer behaviour"
+                >
+                  {OTHER_STYLES.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+                {otherInfo && (
+                  <p className="mt-2 text-xs text-muted">{otherInfo.blurb}</p>
+                )}
+              </div>
+            )}
           </fieldset>
 
           <fieldset>
@@ -470,12 +590,12 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
             </div>
           </fieldset>
 
-          {error && <p className="text-sm text-red-700">{error}</p>}
+          {error && <p className="text-sm text-danger">{error}</p>}
 
           <button
             onClick={startInterview}
             disabled={busy}
-            className="rounded-fullrounded-full bg-spark px- px-6 py-2.5 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark disabled:opacity-50"
+            className="btn-primary"
           >
             Start interview
           </button>
@@ -495,12 +615,13 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
           {config.role} at {config.company}
         </h2>
         <p className="text-sm text-muted">
-          {STYLES[config.style].label} | {levelInfo.title} |{" "}
+          {active?.random ? "Surprise interviewer" : active?.label} |{" "}
+          {levelInfo.title} |{" "}
           {config.mode === "practice" ? "Practice mode" : "Test mode"}
         </p>
         <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-line">
           <div
-            className="h-full rounded-fullrounded-full bg-spark px- px- transition-all"
+            className="h-full rounded-full bg-spark transition-all"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -554,7 +675,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
       </div>
 
       <div className="sticky bottom-0 mt-6 border-t border-line bg-paper pb-2 pt-4">
-        {error && <p className="mb-2 text-sm text-red-700">{error}</p>}
+        {error && <p className="mb-2 text-sm text-danger">{error}</p>}
 
         <div className="mb-2 flex items-center justify-between">
           {speech.supported ? (
@@ -611,7 +732,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
           </p>
         )}
         {speech.error && (
-          <p className="mt-2 text-xs text-red-700">{speech.error}</p>
+          <p className="mt-2 text-xs text-danger">{speech.error}</p>
         )}
         {lastStat && (
           <p className="mt-2 text-xs text-muted">
@@ -633,7 +754,7 @@ export default function InterviewSimulator({ userId }: { userId: string }) {
           <button
             onClick={sendAnswer}
             disabled={busy || allAnswered || !input.trim()}
-            className="rounded-fullrounded-full bg-spark px- px-5 py-2 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark disabled:opacity-50"
+            className="btn-primary"
           >
             Send answer
           </button>

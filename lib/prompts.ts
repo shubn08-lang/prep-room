@@ -1,4 +1,5 @@
 import type { InterviewerStyle, SetupConfig } from "./types";
+import { STYLE_SAFETY_RULE, findOtherStyle } from "./interviewerStyles";
 
 export const STYLES: Record<
   InterviewerStyle,
@@ -37,8 +38,13 @@ type InterviewPromptInput = SetupConfig & {
 };
 
 export function buildInterviewPrompt(input: InterviewPromptInput) {
-  const { role, company, style, mode, notes, answered, total } = input;
+  const { role, company, style, styleId, mode, notes, answered, total } = input;
   const isLast = answered >= total;
+
+  const other = styleId ? findOtherStyle(styleId) : undefined;
+  const behaviour = other
+    ? `${other.prompt} ${STYLE_SAFETY_RULE}`
+    : STYLES[style].behaviour;
 
   const companyBlock = notes.trim()
     ? `What we know about ${company} right now (use this to choose your questions):\n${notes.trim()}`
@@ -55,7 +61,7 @@ export function buildInterviewPrompt(input: InterviewPromptInput) {
 
   return [
     `You are a real interviewer at ${company}, interviewing a candidate for the position of ${role}.`,
-    `Your personality: ${STYLES[style].behaviour}`,
+    `Your personality: ${behaviour}`,
     companyBlock,
     `Interview plan: ${total} main questions in total. Start with a short introduction question. Then mix role-specific questions, behavioural questions ("tell me about a time...") and one workplace scenario connected to the company focus. Ask only ONE question at a time. React to what the candidate really said. Keep every message under 90 words. Never write the candidate's answers for them.`,
     modeBlock,
