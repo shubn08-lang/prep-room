@@ -10,7 +10,7 @@ const display = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "PrepRoom - AI Job Simulator",
+  title: "Verve - AI Job Simulator",
   description:
     "Practise real interviews and workplace scenarios with AI characters and get evidence-based feedback.",
 };

@@ -12,6 +12,7 @@ import QuestionHistory from "@/components/QuestionHistory";
 import ResumeCheck from "@/components/ResumeCheck";
 import VisionBoard from "@/components/VisionBoard";
 import Overview from "@/components/Overview";
+import CoverLetter from "@/components/CoverLetter";
 import Sidebar from "@/components/Sidebar";
 import type { View } from "@/components/Sidebar";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -89,9 +90,15 @@ export default function Home() {
             <Overview
               userId={session.user.id}
               email={session.user.email ?? "You"}
+              savedName={
+                typeof session.user.user_metadata?.full_name === "string"
+                  ? session.user.user_metadata.full_name.split(" ")[0]
+                  : undefined
+              }
               onNavigate={setView}
             />
           )}
+          {view === "cover-letter" && <CoverLetter />}
           <div className={view === "interview" ? "" : "hidden"}>
             <InterviewSimulator userId={session.user.id} />
           </div>

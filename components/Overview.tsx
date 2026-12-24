@@ -15,6 +15,7 @@ type Row = {
 type Props = {
   userId: string;
   email: string;
+  savedName?: string;
   onNavigate: (v: View) => void;
 };
 
@@ -30,7 +31,14 @@ function greeting() {
   return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
 }
 
-export default function Overview({ userId, email, onNavigate }: Props) {
+export function firstNameFromEmail(email: string) {
+  const local = email.split("@")[0] ?? "";
+  const cleaned = local.split(/[\d._-]/)[0] ?? "";
+  const name = cleaned ? cleaned.charAt(0).toUpperCase() + cleaned.slice(1) : "";
+  return name || "there";
+}
+
+export default function Overview({ userId, email, savedName, onNavigate }: Props) {
   const [rows, setRows] = useState<Row[] | null>(null);
   const [goals, setGoals] = useState(0);
 
@@ -58,7 +66,7 @@ export default function Overview({ userId, email, onNavigate }: Props) {
     };
   }, [userId]);
 
-  const name = email.split("@")[0];
+  const name = savedName?.trim() || firstNameFromEmail(email);
 
   if (!rows) return <p className="text-sm text-muted">Loading...</p>;
 
@@ -102,8 +110,8 @@ export default function Overview({ userId, email, onNavigate }: Props) {
 
   return (
     <section className="mx-auto max-w-4xl">
-      <p className="font-greeting text-lg text-muted">{greeting()},</p>
-      <h2 className="font-greeting text-4xl tracking-wide">{name}</h2>
+      <p className="font-display text-lg text-muted">{greeting()},</p>
+      <h2 className="font-display text-4xl tracking-wide">{name}</h2>
       <p className="mt-2 text-sm text-muted">
         Here is where you stand today. Small, regular practice builds confidence.
       </p>
@@ -149,7 +157,7 @@ export default function Overview({ userId, email, onNavigate }: Props) {
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-line bg-surface p-5">
+        <div className="flex flex-col rounded-2xl border border-line bg-surface p-5">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">
             What to improve next
           </h3>
@@ -167,6 +175,19 @@ export default function Overview({ userId, email, onNavigate }: Props) {
               a tip.
             </p>
           )}
+          <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+            <p className="text-xs text-muted">
+              {weakest
+                ? "A short practise run targets exactly this skill."
+                : "Each run gives you a personalised skill report."}
+            </p>
+            <button
+              onClick={() => onNavigate("interview")}
+              className="shrink-0 rounded-full bg-accent px-4 py-2 text-sm font-medium text-white transition hover:bg-accentDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:scale-[0.98]"
+            >
+              Practise now
+            </button>
+          </div>
         </div>
       </div>
 

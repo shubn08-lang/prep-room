@@ -185,7 +185,7 @@ export default function ResumeCheck() {
           />
           <p className="mt-2 text-xs text-muted">
             Tip: delete your phone number and home address before pasting. They are not needed. The
-            text is sent to the AI to be checked and is not saved in your PrepRoom account.
+            text is sent to the AI to be checked and is not saved in your Verve account.
           </p>
         </div>
 

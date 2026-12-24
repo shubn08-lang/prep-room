@@ -9,7 +9,8 @@ export type View =
   | "progress"
   | "history"
   | "resume"
-  | "vision";
+  | "vision"
+  | "cover-letter";
 
 export const NAV: { id: View; label: string }[] = [
   { id: "overview", label: "Overview" },
@@ -19,6 +20,7 @@ export const NAV: { id: View; label: string }[] = [
   { id: "history", label: "History" },
   { id: "resume", label: "Resume" },
   { id: "vision", label: "Vision" },
+  { id: "cover-letter", label: "Cover Letter" },
 ];
 
 type Props = {
@@ -36,10 +38,10 @@ export default function Sidebar({ view, onChange, email, onSignOut }: Props) {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="font-sidebar fixed inset-y-0 left-0 hidden w-64 flex-col overflow-y-auto border-r border-line bg-side md:flex">
+      <aside className="font-sidebar fixed inset-y-0 left-0 hidden w-64 flex-col overflow-hidden border-r border-line bg-side md:flex">
         <button
           onClick={() => onChange("overview")}
-          className="flex items-center gap-3 px-6 py-6 text-left"
+          className="flex shrink-0 items-center gap-3 px-6 py-5 text-left"
         >
           <img
             src="/verve-logo.png"
@@ -53,17 +55,13 @@ export default function Sidebar({ view, onChange, email, onSignOut }: Props) {
             <span className="block text-xs text-muted">fumble here, not there</span>
           </span>
         </button>
-        <div className="px-4 pb-2">
-          <ThemeToggle />
-        </div>
-
-        <nav className="mt-2 flex-1 space-y-1 px-3">
+        <nav className="nav-scroll mt-1 flex-1 space-y-0.5 overflow-y-auto px-3">
           {NAV.map((n) => (
             <button
               key={n.id}
               onClick={() => onChange(n.id)}
               className={
-                "block w-full rounded-xl border-l-2 px-3 py-2.5 text-left text-sm tracking-wide transition-colors " +
+                "block w-full rounded-xl border-l-2 px-3 py-2 text-left text-sm tracking-wide transition-colors " +
                 (view === n.id
                   ? "border-accent bg-strong/60 text-ink"
                   : "border-transparent text-muted hover:text-ink")
@@ -74,7 +72,7 @@ export default function Sidebar({ view, onChange, email, onSignOut }: Props) {
           ))}
         </nav>
 
-        <div className="space-y-3 border-t border-line p-4">
+        <div className="shrink-0 space-y-3 border-t border-line p-4">
           <ThemeToggle />
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-strong text-xs font-semibold">
