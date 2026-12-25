@@ -5,7 +5,8 @@
   background: #000;
   color: #fff;
   overflow: hidden;
-  transition: opacity 0.8s ease;
+  /* Waits for the wordmark to disappear first */
+  transition: opacity 0.3s ease 0.2s;
 }
 
 .verve-intro--leaving {
@@ -13,7 +14,12 @@
   pointer-events: none;
 }
 
+.verve-intro--leaving .verve-intro__center {
+  opacity: 0;
+}
+
 .verve-intro__center {
+  transition: opacity 0.18s ease;
   position: absolute;
   inset: 0;
   display: flex;

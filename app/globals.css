@@ -133,3 +133,22 @@ select {
     background: rgb(var(--muted) / 0.5);
   }
 }
+
+/* Hero waits for the splash to clear, then staggers in */
+.hero-enter {
+  opacity: 0;
+}
+html[data-intro="done"] .hero-enter {
+  animation: fade-up-hero 0.5s ease-out both;
+}
+@keyframes fade-up-hero {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  html[data-intro="done"] .hero-enter {
+    opacity: 1;
+    animation: none;
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import HeroRays from "./HeroRays";
 import Icon from "./Icon";
 import type { IconName } from "./Icon";
 import Reveal from "./Reveal";
@@ -15,6 +16,9 @@ const BRAND = "Verve";
 // Optional hero photo: save a picture as public/hero.jpg in your project,
 // then change null to "/hero.jpg". Without it the hero uses animated glows.
 const HERO_IMAGE: string | null = null;
+
+// One card style, so feature, fairness and call-to-action cards match
+const CARD = "border border-ink/15 bg-surface shadow-xl shadow-black/5";
 
 const navLinks = [
   { href: "#how", label: "How it works" },
@@ -260,30 +264,31 @@ export default function Landing({ onStart }: Props) {
             backgroundSize: "48px 48px",
           }}
         />
+        <HeroRays />
 
         <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-6 pb-20 pt-36 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <p className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest backdrop-blur">
+            <p className="hero-enter inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium uppercase tracking-widest backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-spark" />
               AI job simulator
             </p>
             <h1
-              className="mt-6 animate-fade-up font-display text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl"
-              style={{ animationDelay: "100ms" }}
+              className="hero-enter mt-6 font-display text-5xl font-bold leading-[1.05] sm:text-6xl lg:text-7xl"
+              style={{ animationDelay: "80ms" }}
             >
               Master the art of{" "}
               <span className="italic text-[#FF6B81]">interviews.</span>
             </h1>
             <p
-              className="mt-6 max-w-xl animate-fade-up text-lg leading-relaxed text-white/75"
-              style={{ animationDelay: "200ms" }}
+              className="hero-enter mt-6 max-w-xl text-lg leading-relaxed text-white/75"
+              style={{ animationDelay: "140ms" }}
             >
               Practise with an AI interviewer who reacts to what you actually
               say. Get an honest score card that quotes your own answers.
             </p>
             <div
-              className="mt-9 flex animate-fade-up flex-wrap items-center gap-4"
-              style={{ animationDelay: "300ms" }}
+              className="hero-enter mt-9 flex flex-wrap items-center gap-4"
+              style={{ animationDelay: "200ms" }}
             >
               <button
                 onClick={onStart}
@@ -300,8 +305,8 @@ export default function Landing({ onStart }: Props) {
               </a>
             </div>
             <dl
-              className="mt-12 grid max-w-md animate-fade-up grid-cols-3 gap-6"
-              style={{ animationDelay: "400ms" }}
+              className="hero-enter mt-12 grid max-w-md grid-cols-3 gap-6"
+              style={{ animationDelay: "260ms" }}
             >
               {[
                 ["6", "questions"],
@@ -320,8 +325,8 @@ export default function Landing({ onStart }: Props) {
 
           {/* Floating sample card */}
           <div
-            className="relative hidden animate-fade-up lg:block"
-            style={{ animationDelay: "350ms" }}
+            className="hero-enter relative hidden lg:block"
+            style={{ animationDelay: "320ms" }}
           >
             <div className="animate-float rounded-2xl border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur-md">
               <p className="text-xs font-semibold uppercase tracking-widest text-white/60">
@@ -366,7 +371,7 @@ export default function Landing({ onStart }: Props) {
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f, i) => (
               <Reveal key={f.title} delay={(i % 3) * 100} className="h-full">
-                <div className="h-full rounded-2xl border border-line bg-surface p-7 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/10">
+                <div className={CARD + " h-full rounded-2xl p-7 transition duration-300 hover:-translate-y-1"}>
                   <span className="flex h-12 w-12 items-center justify-center rounded-full bg-chip text-brand">
                     <Icon name={f.icon} className="h-5 w-5" />
                   </span>
@@ -386,7 +391,7 @@ export default function Landing({ onStart }: Props) {
       {/* ---------- How it works ---------- */}
       <section
         id="how"
-        className="scroll-mt-24 border-y border-line bg-surface px-6 py-24"
+        className="scroll-mt-24 border-y border-line bg-surface px-6 py-16"
       >
         <div className="mx-auto max-w-6xl">
           <Reveal>
@@ -410,7 +415,7 @@ export default function Landing({ onStart }: Props) {
       </section>
 
       {/* ---------- Fairness ---------- */}
-      <section id="fair" className="scroll-mt-24 px-6 py-24">
+      <section id="fair" className="scroll-mt-24 px-6 py-16">
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <h2 className="font-display text-3xl font-bold sm:text-4xl">
@@ -427,7 +432,7 @@ export default function Landing({ onStart }: Props) {
               {fairPoints.map((p) => (
                 <li
                   key={p}
-                  className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5"
+                  className={CARD + " flex items-start gap-4 rounded-2xl p-5"}
                 >
                   <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-chip text-brand">
                     <Icon name="check" className="h-4 w-4" />
@@ -441,9 +446,9 @@ export default function Landing({ onStart }: Props) {
       </section>
 
       {/* ---------- Final call to action ---------- */}
-      <section className="px-6 pb-24">
+      <section className="px-6 pb-16">
         <Reveal>
-          <div className="mx-auto max-w-3xl rounded-3xl border border-line bg-surface p-10 text-center shadow-xl shadow-black/5 sm:p-14">
+          <div className={CARD + " mx-auto max-w-3xl rounded-3xl p-10 text-center sm:p-14"}>
             <h2 className="font-display text-3xl font-bold sm:text-4xl">
               Begin your <span className="italic text-spark">journey</span>
             </h2>

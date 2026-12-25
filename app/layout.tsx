@@ -1,4 +1,3 @@
-import Background from "@/components/Background";
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import VerveIntro from "../components/VerveIntro"; // NEW
@@ -31,7 +30,6 @@ export default function RootLayout({
       </head>
       <body className={`${sans.variable} ${display.variable} font-sans`}>
         <VerveIntro /> {/* NEW */}
-        <Background />
         {children}
       </body>
     </html>

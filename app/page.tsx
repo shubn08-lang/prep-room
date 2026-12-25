@@ -13,6 +13,7 @@ import ResumeCheck from "@/components/ResumeCheck";
 import VisionBoard from "@/components/VisionBoard";
 import Overview from "@/components/Overview";
 import CoverLetter from "@/components/CoverLetter";
+import Background from "@/components/Background";
 import Sidebar from "@/components/Sidebar";
 import type { View } from "@/components/Sidebar";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -40,6 +41,7 @@ export default function Home() {
   if (!session) {
     return (
       <div className="min-h-screen">
+        {showAuth && <Background />}
         <header className="border-b border-line bg-side">
           <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
             <button
@@ -78,6 +80,7 @@ export default function Home() {
   // Signed in: sidebar layout
   return (
     <div className="min-h-screen">
+      <Background />
       <Sidebar
         view={view}
         onChange={setView}

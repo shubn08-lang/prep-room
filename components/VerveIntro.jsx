@@ -6,13 +6,20 @@ import DepthText from './DepthText';
 import './VerveIntro.css';
 
 export default function VerveIntro() {
-  const [stage, setStage] = useState('playing');
+  const [stage, setStage] = useState('checking');
 
   useEffect(() => {
-    const fade = setTimeout(() => setStage('leaving'), 3000);
-    const remove = setTimeout(() => setStage('done'), 3800);
+    const root = document.documentElement;
+    const finish = () => {
+      root.dataset.intro = 'done'; // lets the hero start its entrance
+      setStage('done');
+    };
+
+    setStage('playing');
+    const leave = setTimeout(() => setStage('leaving'), 3000);
+    const remove = setTimeout(finish, 3500);
     return () => {
-      clearTimeout(fade);
+      clearTimeout(leave);
       clearTimeout(remove);
     };
   }, []);
@@ -21,7 +28,9 @@ export default function VerveIntro() {
 
   return (
     <div className={`verve-intro ${stage === 'leaving' ? 'verve-intro--leaving' : ''}`}>
-      <Galaxy density={1} glowIntensity={0.3} flareIntensity={1} starSpeed={0.5} mouseRepulsion clickWarp />
+      {stage !== 'checking' && (
+        <Galaxy density={1} glowIntensity={0.3} flareIntensity={1} starSpeed={0.5} mouseRepulsion clickWarp />
+      )}
       <div className="verve-intro__center">
         <div className="verve-intro__text">
           <DepthText
