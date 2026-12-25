@@ -3,6 +3,12 @@
 import { useState, useRef, useCallback } from "react";
 import { copyTextToClipboard } from "@/lib/utils";
 import Icon from "@/components/Icon";
+import type { ComponentType } from "react";
+import SpecularButtonJs from "@/components/SpecularButton";
+
+const SpecularButton = SpecularButtonJs as unknown as ComponentType<
+  Record<string, unknown>
+>;
 
 type GenerateStatus = "idle" | "generating" | "success" | "error";
 
@@ -203,14 +209,29 @@ function GenerateButton({
   label: string;
 }) {
   return (
-    <button
+    <SpecularButton
       onClick={onClick}
       disabled={isSubmitting}
-      className="inline-flex items-center justify-center gap-2 rounded-full bg-spark px-8 py-3 text-sm font-semibold text-white shadow-md shadow-spark/25 transition hover:-translate-y-0.5 hover:bg-sparkDark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spark/50 active:translate-y-0 disabled:cursor-wait disabled:opacity-70 disabled:hover:translate-y-0"
+      className="hover:brightness-90"
+      style={{ padding: "14px 32px", fontSize: "14px", fontWeight: 600 }}
+      radius={999}
+      tint="rgb(var(--spark))"
+      tintOpacity={1}
+      textColor="#ffffff"
+      lineColor="#ffffff"
+      baseColor="#e5566a"
+      intensity={1}
+      idleIntensity={0.35}
+      shineSize={10}
+      shineFade={34}
+      thickness={1.2}
+      glow={1}
+      followMouse
+      proximity={250}
     >
       {isSubmitting && <Icon name="spark" className="h-4 w-4 animate-spin" />}
       {label}
-    </button>
+    </SpecularButton>
   );
 }
 
