@@ -6,6 +6,7 @@ import HeaderNav from "./HeaderNav";
 import Icon from "./Icon";
 import type { IconName } from "./Icon";
 import Reveal from "./Reveal";
+import ThemeSwitch from "./ThemeSwitch";
 
 type Props = {
   onStart: () => void;
@@ -202,11 +203,11 @@ export default function Landing({ onStart }: Props) {
           <Brand overHero={!scrolled} />
 
           <div className="hidden md:block">
-  <HeaderNav />
+  <HeaderNav overHero={!scrolled} />
 </div>
 
           <div className="flex items-center gap-3">
-            <NavThemeButton overHero={!scrolled} />
+            <ThemeSwitch onDark={!scrolled} />
             <button
               onClick={onStart}
               className={

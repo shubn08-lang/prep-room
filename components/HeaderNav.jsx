@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import GooeyNav from './GooeyNav';
 
 const items = [
@@ -8,6 +9,24 @@ const items = [
   { label: 'Fairness', href: '#fair' }
 ];
 
-export default function HeaderNav() {
-  return <GooeyNav items={items} theme="dark" frame={false} />;
+export default function HeaderNav({ overHero = false }) {
+  const [dark, setDark] = useState(true);
+
+  // Follows the theme switch
+  useEffect(() => {
+    const root = document.documentElement;
+    const read = () => setDark(root.classList.contains('dark'));
+    read();
+    const watcher = new MutationObserver(read);
+    watcher.observe(root, { attributes: true, attributeFilter: ['class'] });
+    return () => watcher.disconnect();
+  }, []);
+
+  return (
+    <GooeyNav
+      items={items}
+      theme={overHero || dark ? 'dark' : 'light'}
+      frame={false}
+    />
+  );
 }
