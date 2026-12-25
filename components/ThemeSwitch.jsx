@@ -1,6 +1,8 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import themeDrop from '@/lib/themeDrop';
 import SquishSwitch from './SquishSwitch';
 import Icon from './Icon';
 
@@ -18,11 +20,14 @@ export default function ThemeSwitch({ onDark = false }) {
   }, []);
 
   const change = (next) => {
-    setDark(next);
-    document.documentElement.classList.toggle('dark', next);
-    try {
-      localStorage.setItem('theme', next ? 'dark' : 'light');
-    } catch {}
+    themeDrop(next, () => {
+      // flushSync moves the switch before the browser pictures the new theme
+      flushSync(() => setDark(next));
+      document.documentElement.classList.toggle('dark', next);
+      try {
+        localStorage.setItem('theme', next ? 'dark' : 'light');
+      } catch {}
+    });
   };
 
   return (
