@@ -1,7 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import type { ReactNode } from "react";
+import { Children } from "react";
+import type { ComponentType, ReactNode } from "react";
+import AnimatedContentJs from "./AnimatedContent";
+
+const AnimatedContent = AnimatedContentJs as unknown as ComponentType<
+  Record<string, unknown>
+>;
 
 export default function Reveal({
   children,
@@ -12,37 +17,20 @@ export default function Reveal({
   delay?: number;
   className?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShown(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={
-        "transition-all duration-700 ease-out " +
-        (shown ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0") +
-        " " +
-        className
-      }
+    <AnimatedContent
+      container="#top"
+      distance={100}
+      direction="vertical"
+      duration={0.8}
+      ease="power3.out"
+      blur={0}
+      stagger={Children.count(children) > 1 ? 0.08 : 0}
+      threshold={0.1}
+      delay={delay / 1000}
+      className={className}
     >
       {children}
-    </div>
+    </AnimatedContent>
   );
 }
