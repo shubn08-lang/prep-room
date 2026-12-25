@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import HeroRays from "./HeroRays";
+import HeaderNav from "./HeaderNav";
 import Icon from "./Icon";
 import type { IconName } from "./Icon";
 import Reveal from "./Reveal";
@@ -200,22 +201,9 @@ export default function Landing({ onStart }: Props) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6">
           <Brand overHero={!scrolled} />
 
-          <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
-            {navLinks.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className={
-                  "transition-colors " +
-                  (scrolled
-                    ? "text-muted hover:text-ink"
-                    : "text-white/80 hover:text-white")
-                }
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
+          <div className="hidden md:block">
+  <HeaderNav />
+</div>
 
           <div className="flex items-center gap-3">
             <NavThemeButton overHero={!scrolled} />
