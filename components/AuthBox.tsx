@@ -1,5 +1,7 @@
 "use client";
 
+import StarEdge from "./StarEdge";
+
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { supabase } from "@/lib/supabase";
@@ -74,10 +76,11 @@ export default function AuthBox() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-fullrounded-full bg-spark px- py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition rounded-full bg-spark px- disabled:opacity-50"
+            className="relative w-full rounded-fullrounded-full bg-spark px- py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition rounded-full bg-spark px- disabled:opacity-50"
           >
             {loading ? "Please wait..." : isSignUp ? "Create account" : "Sign in"}
-          </button>
+            <StarEdge />
+</button>
         </form>
 
         <button

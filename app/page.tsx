@@ -1,5 +1,7 @@
 "use client";
 
+import StarEdge from "@/components/StarEdge";
+
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
@@ -63,10 +65,11 @@ export default function Home() {
               </div>
               <button
                 onClick={() => setShowAuth(true)}
-                className="rounded-fullrounded-full bg-spark px- px-4 py-2 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark"
+                className="relative rounded-fullrounded-full bg-spark px- px-4 py-2 text-sm font-medium text-white hover:rounded-fullrounded-full bg-spark px- px-Dark"
               >
                 Sign in / Sign up
-              </button>
+                <StarEdge radius={0} />
+</button>
             </div>
           </div>
         </header>

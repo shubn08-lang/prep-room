@@ -1,5 +1,7 @@
 "use client";
 
+import StarEdge from "./StarEdge";
+
 import { useEffect, useRef, useState } from "react";
 import HeroRays from "./HeroRays";
 import HeaderNav from "./HeaderNav";
@@ -221,10 +223,11 @@ export default function Landing({ onStart }: Props) {
             </button>
             <button
               onClick={onStart}
-              className="rounded-full bg-spark px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-spark/30 transition hover:bg-sparkDark"
+              className="relative rounded-full bg-spark px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-spark/30 transition hover:bg-sparkDark"
             >
               Get started
-            </button>
+              <StarEdge />
+</button>
           </div>
         </div>
       </header>
@@ -281,11 +284,12 @@ export default function Landing({ onStart }: Props) {
             >
               <button
                 onClick={onStart}
-                className="flex items-center gap-2 rounded-full bg-spark px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition hover:-translate-y-0.5 hover:bg-sparkDark"
+                className="relative flex items-center gap-2 rounded-full bg-spark px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition hover:-translate-y-0.5 hover:bg-sparkDark"
               >
                 Start practising
                 <Icon name="arrow" className="h-4 w-4" />
-              </button>
+                <StarEdge />
+</button>
               <a
                 href="#how"
                 className="rounded-full border border-white/30 px-8 py-3.5 text-sm font-semibold transition hover:bg-white/10"
@@ -447,10 +451,11 @@ export default function Landing({ onStart }: Props) {
             </p>
             <button
               onClick={onStart}
-              className="mt-8 rounded-full bg-spark px-9 py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition hover:-translate-y-0.5 hover:bg-sparkDark"
+              className="relative mt-8 rounded-full bg-spark px-9 py-3.5 text-sm font-semibold text-white shadow-lg shadow-spark/30 transition hover:-translate-y-0.5 hover:bg-sparkDark"
             >
               Create my free account
-            </button>
+              <StarEdge />
+</button>
           </div>
         </Reveal>
       </section>
