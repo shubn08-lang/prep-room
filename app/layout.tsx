@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Playfair_Display } from "next/font/google";
 import VerveIntro from "../components/VerveIntro"; // NEW
+import TurnstileGate from "../components/TurnstileGate";
 import "./globals.css";
 
 const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans" });
@@ -30,7 +31,7 @@ export default function RootLayout({
       </head>
       <body className={`${sans.variable} ${display.variable} font-sans`}>
         <VerveIntro /> {/* NEW */}
-        {children}
+        <TurnstileGate>{children}</TurnstileGate>
       </body>
     </html>
   );
