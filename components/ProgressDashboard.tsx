@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import type { Debrief } from "@/lib/types";
+import ScoreRibbon from "./ScoreRibbon";
 
 type Row = {
   id: string;
@@ -156,9 +157,9 @@ export default function ProgressDashboard({ userId }: { userId: string }) {
       <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-muted">
         Score over time
       </h3>
-      <div className="mt-3 rounded-2xl border border-line bg-surface p-4">
-        <ScoreChart points={points} />
-      </div>
+      <div className="mt-3">
+  <ScoreRibbon points={points} />
+</div>
 
       {skills.length > 0 && (
         <>

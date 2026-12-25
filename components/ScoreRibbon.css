@@ -1,0 +1,7 @@
+.score-ribbon {
+  color-scheme: light;
+}
+
+html.dark .score-ribbon {
+  color-scheme: dark;
+}
